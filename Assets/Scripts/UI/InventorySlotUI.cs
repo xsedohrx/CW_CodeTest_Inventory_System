@@ -31,10 +31,14 @@ public class InventorySlotUI : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        if (inv.slots[slotIndex].IsEmpty) return;
+        if (inv.slots[slotIndex].IsEmpty)
+        {
+            eventData.pointerDrag = null; // Cancels the drag immediately
+            return;
+        }
 
         originalParent = transform.parent;
-        transform.SetParent(transform.root); 
+        transform.SetParent(transform.root);
         canvasGroup.blocksRaycasts = false;
     }
 
@@ -45,7 +49,6 @@ public class InventorySlotUI : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
     public void OnDrop(PointerEventData eventData)
     {
-        // Get the index of the slot we dragged FROM
         InventorySlotUI sourceUI = eventData.pointerDrag.GetComponent<InventorySlotUI>();
         if (sourceUI != null)
         {
@@ -55,16 +58,23 @@ public class InventorySlotUI : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        canvasGroup.blocksRaycasts = true;
+        if (canvasGroup != null) canvasGroup.blocksRaycasts = true;
+
         transform.SetParent(originalParent);
         transform.localPosition = Vector3.zero;
 
-        if (eventData.pointerEnter == null || !eventData.pointerEnter.CompareTag("InventorySlot"))
+        // Check if the mouse is currently over ANY UI element
+        // If it's NOT over a UI element, then the user dropped it in the "World"
+        if (!EventSystem.current.IsPointerOverGameObject())
         {
-            inv.DropItem(slotIndex);
+            if (!inv.slots[slotIndex].IsEmpty)
+            {
+                inv.DropItem(slotIndex);
+            }
         }
-    }
 
+        inv.RefreshUI();
+    }
 
 
     public void UpdateSlot(Item_SO item, int count)

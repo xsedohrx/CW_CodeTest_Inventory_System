@@ -107,28 +107,38 @@ public class Inventory : MonoBehaviour
     }
     public void SwapSlots(int indexA, int indexB)
     {
-        InventorySlot temp = slots[indexA];
-        slots[indexA] = slots[indexB];
-        slots[indexB] = temp;
+        // Store data from A
+        Item_SO itemA = slots[indexA].item;
+        int countA = slots[indexA].count;
+
+        // Move B to A
+        slots[indexA].item = slots[indexB].item;
+        slots[indexA].count = slots[indexB].count;
+
+        // Move stored A to B
+        slots[indexB].item = itemA;
+        slots[indexB].count = countA;
+
         RefreshUI();
     }
 
     public void DropItem(int index)
     {
         InventorySlot slot = slots[index];
-        if (slot == null || slot.IsEmpty) return;
+        if (slot == null || slot.item == null) return;
 
+        // Determine spawn position (Player position + offset)
         GameObject player = GameObject.FindGameObjectWithTag("Player");
-        Vector3 spawnPos = player.transform.position + Vector3.up; 
+        Vector3 spawnPos = player.transform.position + (player.transform.right * 1.0f);
 
+        // Instantiate and re-assign data
         GameObject droppedObj = Instantiate(slot.item.itemPrefab, spawnPos, Quaternion.identity);
-
         if (droppedObj.TryGetComponent(out Item worldItem))
         {
             worldItem.itemData = slot.item;
         }
 
-        slot.ClearSlot(); 
-        RefreshUI(); 
+        slot.ClearSlot();
+        RefreshUI();
     }
 }
