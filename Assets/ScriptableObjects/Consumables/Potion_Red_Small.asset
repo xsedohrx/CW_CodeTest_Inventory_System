@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10ced43e236209c428bc4a2d6aee18ae, type: 3}
+  m_Name: Potion_Red_Small
+  m_EditorClassIdentifier: 
+  itemName: Potion_Red_Small
+  itemType: Consumable
+  maxStackSize: 10
+  amount: 1
+  itemIcon: {fileID: 2487304443294404198, guid: 33229bdb9e0594143bfe1ac78f2fb9c2, type: 3}
+  itemPrefab: {fileID: 7980715753197358229, guid: 83793037173cd3c4db1a05798c3b30c9, type: 3}
+  itemSize: {x: 1, y: 1}

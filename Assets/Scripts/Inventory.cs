@@ -7,7 +7,12 @@ public class Inventory : MonoBehaviour
     public int width = 4;
     public int height = 5;
 
+    [Header("UI References")]
+    public GameObject slotPrefab;
+    public Transform gridParent;
+
     public InventorySlot[] slots;
+    private InventorySlotUI[] uiSlots;
 
     public void Awake()
     {
@@ -17,8 +22,18 @@ public class Inventory : MonoBehaviour
             slots[i] = new InventorySlot();
             
         }
+        SetupUI(); 
+    }
 
-        
+    private void SetupUI()
+    {
+        uiSlots = new InventorySlotUI[slots.Length];
+
+        for (int i = 0;i < uiSlots.Length; i++)
+        {
+            GameObject slotObj = Instantiate(slotPrefab, gridParent);
+            uiSlots[i] = slotObj.GetComponent<InventorySlotUI>();
+        }
     }
 
     public void OnEnable()
@@ -78,6 +93,15 @@ public class Inventory : MonoBehaviour
             Debug.LogWarning("Inventory Full! Could not add: " + remaining);
         }
 
-        // TODO: UpdateUI();
+        RefreshUI();
+    }
+
+    public void RefreshUI()
+    {
+        // Loop through the data array and the UI array simultaneously
+        for (int i = 0; i < slots.Length; i++)
+        {          
+            uiSlots[i].UpdateSlot(slots[i].item, slots[i].count);
+        }
     }
 }
