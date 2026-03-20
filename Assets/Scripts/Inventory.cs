@@ -3,6 +3,24 @@ using UnityEngine;
 
 public class Inventory : MonoBehaviour
 {
+    [Header("Settings")]
+    public int width = 4;
+    public int height = 5;
+
+    public InventorySlot[] slots;
+
+    public void Awake()
+    {
+        slots = new InventorySlot[width * height];
+        for(int i = 0; i < slots.Length; i++)
+        {
+            slots[i] = new InventorySlot();
+            
+        }
+
+        
+    }
+
     public void OnEnable()
     {
         GameEvents.OnItemCollected += HandleItemAdded;
@@ -22,6 +40,44 @@ public class Inventory : MonoBehaviour
 
     private void AddItemToGrid(Item_SO data, int amount)
     {
-        
+        int remaining = amount;
+
+        //Try to add to existing stacks first
+        foreach (var slot in slots)
+        {
+            if (slot.item == data && !slot.IsFull)
+            {
+                int spaceInStack = data.maxStackSize - slot.count;
+                int amountToAdd = Mathf.Min(remaining, spaceInStack);
+
+                slot.count += amountToAdd;
+                remaining -= amountToAdd;
+            }
+            if (remaining <= 0) break;
+        }
+
+        //If still remaining, find empty slots
+        if (remaining > 0)
+        {
+            foreach (var slot in slots)
+            {
+                if (slot.IsEmpty)
+                {
+                    slot.item = data;
+                    int amountToAdd = Mathf.Min(remaining, data.maxStackSize);
+
+                    slot.count = amountToAdd;
+                    remaining -= amountToAdd;
+                }
+                if (remaining <= 0) break;
+            }
+        }
+
+        if (remaining > 0)
+        {
+            Debug.LogWarning("Inventory Full! Could not add: " + remaining);
+        }
+
+        // TODO: UpdateUI();
     }
 }
