@@ -118,17 +118,17 @@ public class Inventory : MonoBehaviour
         InventorySlot slot = slots[index];
         if (slot == null || slot.IsEmpty) return;
 
-        Vector3 spawnPos = transform.position + transform.forward * 1.5f;
-        spawnPos.y = 0.5f; // Ensure it's above the floor
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        Vector3 spawnPos = player.transform.position + Vector3.up; 
 
         GameObject droppedObj = Instantiate(slot.item.itemPrefab, spawnPos, Quaternion.identity);
 
         if (droppedObj.TryGetComponent(out Item worldItem))
         {
-            //TODO worldItem.itemData = slot.item; (Assign the SO back to the script)
+            worldItem.itemData = slot.item;
         }
 
-        slot.ClearSlot();
-        RefreshUI();
+        slot.ClearSlot(); 
+        RefreshUI(); 
     }
 }

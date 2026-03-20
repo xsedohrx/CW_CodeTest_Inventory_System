@@ -7,12 +7,13 @@ using UnityEngine.Events;
 public class Item : MonoBehaviour
 {
 
-    
-    [SerializeField] private Item_SO itemData;
+
+    public Item_SO itemData;
 
     private void Start()
     {
-        GetComponent<SpriteRenderer>().sprite = itemData.itemIcon;
+        if (itemData != null)
+            GetComponent<SpriteRenderer>().sprite = itemData.itemIcon;
     }
 
 

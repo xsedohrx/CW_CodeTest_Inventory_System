@@ -55,17 +55,14 @@ public class InventorySlotUI : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        if (canvasGroup != null) canvasGroup.blocksRaycasts = true;
-
+        canvasGroup.blocksRaycasts = true;
         transform.SetParent(originalParent);
         transform.localPosition = Vector3.zero;
 
-        if (eventData.pointerEnter == null)
+        if (eventData.pointerEnter == null || !eventData.pointerEnter.CompareTag("InventorySlot"))
         {
             inv.DropItem(slotIndex);
         }
-
-        inv.RefreshUI();
     }
 
 
