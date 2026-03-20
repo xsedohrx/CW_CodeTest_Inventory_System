@@ -3,20 +3,27 @@ using UnityEngine;
 public class Item_Spawner : MonoBehaviour 
 {
     [SerializeField] private SpawnList_SO itemSpawnList;
-    public Camera mainCamera;
+    private Camera mainCamera;
+    [SerializeField] int spawnTimes = 10;
     public float spawnPadding = 0.1f;
     public float spawnOffsetToCamera = 15;
 
 
     private void Start()
     {
-
-        for (int i = 0; i < itemSpawnList.items.Count; i++)
+        mainCamera = Camera.main;
+        // Safety check to ensure the list isn't empty
+        if (itemSpawnList == null || itemSpawnList.items.Count == 0)
         {
-            SpawnItemAtRandomLocation(i);
+            Debug.LogError("Spawn List is empty or missing!");
+            return;
         }
 
-
+        for (int i = 0; i < spawnTimes; i++)
+        {
+            int randomIndex = Random.Range(0, itemSpawnList.items.Count);
+            SpawnItemAtRandomLocation(randomIndex);
+        }
     }
 
     private void SpawnItemAtRandomLocation(int spawnIndex) { 
