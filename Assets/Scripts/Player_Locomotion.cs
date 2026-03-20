@@ -3,18 +3,19 @@ using UnityEngine;
 public class Player_Locomotion : MonoBehaviour
 {
 
-    [SerializeField] private Vector2 movementSpeed;
+    private Vector2 movementSpeed;
+    [SerializeField] private float currentSpeed;
 
     void Update()
     {
         if (Input.GetKey(KeyCode.W))
-            movementSpeed.y = 1;
+            movementSpeed.y = currentSpeed;
         else if (Input.GetKey(KeyCode.A))
-            movementSpeed.x = -1;
+            movementSpeed.x = -currentSpeed;
         else if (Input.GetKey(KeyCode.S))
-            movementSpeed.y = -1;
+            movementSpeed.y = -currentSpeed;
         else if (Input.GetKey(KeyCode.D))
-            movementSpeed.x = 1;
+            movementSpeed.x = currentSpeed;
         else
             movementSpeed = Vector2.zero;
     }

@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 10ced43e236209c428bc4a2d6aee18ae, type: 3}
-  m_Name: Potion
+  m_Name: Potion_Red_Medium
   m_EditorClassIdentifier: 
-  itemName: Potion
+  itemName: Potion_Red_Medium
   itemType: Consumable
-  amount: 12
-  itemImage: {fileID: 0}
-  itemTexture: {fileID: 0}
-  itemPrefab: {fileID: 7980715753197358229, guid: 83793037173cd3c4db1a05798c3b30c9, type: 3}
-  itemSize: 1
+  maxStackSize: 5
+  amount: 1
+  itemIcon: {fileID: 7720088119081266811, guid: 63c0c78eabb1a9b49b30ddae4a278d75, type: 3}
+  itemPrefab: {fileID: 7980715753197358229, guid: 174425dfdb542ff4ea161f64c7d506e6, type: 3}
+  itemSize: {x: 1, y: 1}

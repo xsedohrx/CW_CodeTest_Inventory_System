@@ -5,13 +5,13 @@ public class Item_SO : ScriptableObject
 {
     public string itemName;
     public string itemType;
-    public int amount;
-    public Texture2D itemImage;
-    public Texture2D itemTexture;
+    public int maxStackSize = 64;
+    public int amount = 1;
+    public Sprite itemIcon;
     public GameObject itemPrefab;
-    
-    //todo refactor to work with the grid x/y
-    public int itemSize;
-    
-    
+
+    [Header("Grid Settings (Optional)")]
+    public Vector2Int itemSize = new Vector2Int(1, 1);
+
+
 }

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Item_Spawner : MonoBehaviour
+public class Item_Spawner : MonoBehaviour 
 {
     [SerializeField] private SpawnList_SO itemSpawnList;
     public Camera mainCamera;
@@ -10,13 +10,16 @@ public class Item_Spawner : MonoBehaviour
 
     private void Start()
     {
-        foreach(Item_SO item in itemSpawnList.items)
+
+        for (int i = 0; i < itemSpawnList.items.Count; i++)
         {
-            SpawnItemAtRandomLocation();
+            SpawnItemAtRandomLocation(i);
         }
+
+
     }
 
-    private void SpawnItemAtRandomLocation() { 
+    private void SpawnItemAtRandomLocation(int spawnIndex) { 
         float randomX  = Random.Range(spawnPadding, 1f - spawnPadding);
         float randomY  = Random.Range(spawnPadding, 1f - spawnPadding);
         float distanceToFloor = mainCamera.transform.position.y;
@@ -26,9 +29,6 @@ public class Item_Spawner : MonoBehaviour
 
         spawnWorldPos.y = 0;
 
-        Instantiate(itemSpawnList.items[0].itemPrefab, spawnWorldPos, Quaternion.identity);
-
+        Instantiate(itemSpawnList.items[spawnIndex].itemPrefab, spawnWorldPos, Quaternion.identity);
     }   
-
-
 }
