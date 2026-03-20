@@ -1,8 +1,4 @@
-using NUnit.Framework.Interfaces;
-using System;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class Item : MonoBehaviour
 {
