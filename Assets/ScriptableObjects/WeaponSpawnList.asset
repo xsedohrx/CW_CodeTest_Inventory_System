@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2235ddb74f68c7a4a8fa78ade3919bc4, type: 3}
+  m_Name: WeaponSpawnList
+  m_EditorClassIdentifier: 
+  weapons:
+  - {fileID: 11400000, guid: 9e6646c0da196a44c914afcddacf3d0e, type: 2}
+  items:
+  - {fileID: 11400000, guid: 42504023bbe9fbe4ca64d24dcd0ded5f, type: 2}
