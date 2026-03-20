@@ -2,27 +2,24 @@ using UnityEngine;
 
 public class Player_Locomotion : MonoBehaviour
 {
-
-    private Vector2 movementSpeed;
-    [SerializeField] private float currentSpeed;
+    [SerializeField] private float currentSpeed = 5f;
+    private Vector2 moveInput;
 
     void Update()
     {
-        if (Input.GetKey(KeyCode.W))
-            movementSpeed.y = currentSpeed;
-        else if (Input.GetKey(KeyCode.A))
-            movementSpeed.x = -currentSpeed;
-        else if (Input.GetKey(KeyCode.S))
-            movementSpeed.y = -currentSpeed;
-        else if (Input.GetKey(KeyCode.D))
-            movementSpeed.x = currentSpeed;
-        else
-            movementSpeed = Vector2.zero;
+        float moveX = Input.GetAxisRaw("Horizontal");
+        float moveY = Input.GetAxisRaw("Vertical");
+
+        moveInput = new Vector2(moveX, moveY).normalized;
     }
 
     private void FixedUpdate()
     {
-        transform.position += (Vector3) movementSpeed * Time.fixedDeltaTime;
+        if (moveInput.sqrMagnitude > 0)
+        {
+            transform.position += (Vector3)moveInput * currentSpeed * Time.fixedDeltaTime;
+
+        }
     }
 
 }
