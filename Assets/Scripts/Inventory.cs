@@ -1,15 +1,26 @@
+using System;
 using UnityEngine;
 
 public class Inventory : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void OnEnable()
     {
-        
+        GameEvents.OnItemCollected += HandleItemAdded;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnDisable()
+    {
+        GameEvents.OnItemCollected -= HandleItemAdded;
+    }
+
+    private void HandleItemAdded(Item_SO data, int amount)
+    {
+        Debug.Log($"Inventory received: {amount}x, {data.name}");
+        AddItemToGrid(data, amount);
+
+    }
+
+    private void AddItemToGrid(Item_SO data, int amount)
     {
         
     }
