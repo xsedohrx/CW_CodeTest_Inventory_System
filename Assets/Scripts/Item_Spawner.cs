@@ -26,9 +26,6 @@ public class Item_Spawner : MonoBehaviour
 
         Vector3 viewportPoint = new Vector3(randomX, randomY, distanceToFloor);
         Vector3 spawnWorldPos = mainCamera.ViewportToWorldPoint(viewportPoint + new Vector3(0, 0, spawnOffsetToCamera));
-
-        spawnWorldPos.y = 0;
-
         Instantiate(itemSpawnList.items[spawnIndex].itemPrefab, spawnWorldPos, Quaternion.identity);
     }   
 }
