@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 875091096347221729}
   - component: {fileID: 1315223133338189415}
   - component: {fileID: -8436282083279059488}
+  - component: {fileID: 6047239720301536490}
   m_Layer: 5
   m_Name: pnl_Item
   m_TagString: Untagged
@@ -92,6 +93,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   iconImage: {fileID: 4662401826771147228}
   countText: {fileID: 397926074140795835}
+--- !u!225 &6047239720301536490
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3241191461839900754}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &4214911459781081068
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Item_Spawner : MonoBehaviour
+public class Item_Spawner : MonoBehaviour 
 {
     [SerializeField] private SpawnList_SO itemSpawnList;
     public Camera mainCamera;

@@ -33,6 +33,8 @@ public class Inventory : MonoBehaviour
         {
             GameObject slotObj = Instantiate(slotPrefab, gridParent);
             uiSlots[i] = slotObj.GetComponent<InventorySlotUI>();
+
+            uiSlots[i].Init(i, this);
         }
     }
 
@@ -98,10 +100,35 @@ public class Inventory : MonoBehaviour
 
     public void RefreshUI()
     {
-        // Loop through the data array and the UI array simultaneously
         for (int i = 0; i < slots.Length; i++)
         {          
             uiSlots[i].UpdateSlot(slots[i].item, slots[i].count);
         }
+    }
+    public void SwapSlots(int indexA, int indexB)
+    {
+        InventorySlot temp = slots[indexA];
+        slots[indexA] = slots[indexB];
+        slots[indexB] = temp;
+        RefreshUI();
+    }
+
+    public void DropItem(int index)
+    {
+        InventorySlot slot = slots[index];
+        if (slot == null || slot.IsEmpty) return;
+
+        Vector3 spawnPos = transform.position + transform.forward * 1.5f;
+        spawnPos.y = 0.5f; // Ensure it's above the floor
+
+        GameObject droppedObj = Instantiate(slot.item.itemPrefab, spawnPos, Quaternion.identity);
+
+        if (droppedObj.TryGetComponent(out Item worldItem))
+        {
+            //TODO worldItem.itemData = slot.item; (Assign the SO back to the script)
+        }
+
+        slot.ClearSlot();
+        RefreshUI();
     }
 }
