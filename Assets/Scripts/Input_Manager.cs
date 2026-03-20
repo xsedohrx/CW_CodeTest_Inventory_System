@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Game_Manager : MonoBehaviour
+public class Input_Manager : MonoBehaviour
 {
     [SerializeField] private UI_Manager manager;
 
